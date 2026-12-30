@@ -1,6 +1,6 @@
 FROM python:3.12
 
-ARG LOG_DIR=/var/log/aaet
+ARG LOG_DIR=/var/log/aaet-contribution
 
 ENV LOG_DIR=${LOG_DIR}
 

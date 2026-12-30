@@ -23,12 +23,12 @@ The stack serves the frontend and API on separate hostnames, matching production
 
 **macOS / Linux:**
 ```bash
-echo "127.0.0.1 aaet.test api.aaet.test" | sudo tee -a /etc/hosts
+echo "127.0.0.1 aaet-contribution.test api.aaet-contribution.test" | sudo tee -a /etc/hosts
 ```
 
 **Windows** — open `C:\Windows\System32\drivers\etc\hosts` in an Administrator text editor and add:
 ```
-127.0.0.1 aaet.test api.aaet.test
+127.0.0.1 aaet-contribution.test api.aaet-contribution.test
 ```
 
 ### HTTPS certificates
@@ -40,7 +40,7 @@ Each developer generates their own certificates. `mkcert` creates a local certif
 brew install mkcert nss
 mkcert -install
 mkdir -p certs
-mkcert -cert-file certs/local.crt -key-file certs/local.key "aaet.test" "*.aaet.test"
+mkcert -cert-file certs/local.crt -key-file certs/local.key "aaet-contribution.test" "*.aaet-contribution.test"
 ```
 
 **Windows** (Administrator PowerShell):
@@ -48,7 +48,7 @@ mkcert -cert-file certs/local.crt -key-file certs/local.key "aaet.test" "*.aaet.
 choco install mkcert
 mkcert -install
 mkdir certs
-mkcert -cert-file certs/local.crt -key-file certs/local.key "aaet.test" "*.aaet.test"
+mkcert -cert-file certs/local.crt -key-file certs/local.key "aaet-contribution.test" "*.aaet-contribution.test"
 ```
 
 `certs/` is gitignored — never commit these files. The CA private key can sign certificates for any domain, so it stays on your machine only.
@@ -86,9 +86,9 @@ docker compose -f docker-compose.dev.yml exec backend bash scripts/prestart.sh
 
 | Service | URL |
 |---|---|
-| Frontend | https://aaet.test |
-| API | https://api.aaet.test |
-| API docs | https://api.aaet.test/docs |
+| Frontend | https://aaet-contribution.test |
+| API | https://api.aaet-contribution.test |
+| API docs | https://api.aaet-contribution.test/docs |
 | Traefik dashboard | http://localhost:8080 |
 | pgAdmin | http://localhost:8887 |
 | Grafana | http://localhost:3000 |
@@ -138,7 +138,7 @@ Migration files are code — always generate and commit them alongside model cha
 ```bash
 docker compose -f docker-compose.dev.yml exec backend alembic revision --autogenerate -m "describe the change"
 docker compose -f docker-compose.dev.yml exec backend alembic upgrade head
-cd aaet_backend
+cd aaet-contribution-backend
 git add app/alembic/versions/
 ```
 
@@ -156,14 +156,14 @@ Frontend and backend are separate git repositories embedded as submodules. **Nev
 
 ```bash
 # frontend changes
-cd aaet_frontend
+cd aaet-contribution-frontend
 git add .
 git commit -m "feat: your change"
 git push origin dev
 cd ..
 
 # backend changes
-cd aaet_backend
+cd aaet-contribution-backend
 git add .
 git commit -m "feat: your change"
 git push origin dev
@@ -176,7 +176,7 @@ After pushing changes in a submodule, come back to infra and record the new poin
 
 ```bash
 # from aaet-contribution root
-git add aaet_frontend   # or aaet_backend
+git add aaet-contribution-frontend   # or aaet-contribution-backend
 git commit -m "chore: update frontend submodule"
 git push
 ```
@@ -193,10 +193,10 @@ git submodule update --remote
 The repositories are local for now: `.gitmodules` uses relative paths. After you create the GitHub repositories:
 
 ```bash
-git submodule set-url aaet_backend <backend-repo-url>
-git submodule set-url aaet_frontend <frontend-repo-url>
-git -C aaet_backend remote add origin <backend-repo-url>
-git -C aaet_frontend remote add origin <frontend-repo-url>
+git submodule set-url aaet-contribution-backend <backend-repo-url>
+git submodule set-url aaet-contribution-frontend <frontend-repo-url>
+git -C aaet-contribution-backend remote add origin <backend-repo-url>
+git -C aaet-contribution-frontend remote add origin <frontend-repo-url>
 git remote add origin <infra-repo-url>
 ```
 
