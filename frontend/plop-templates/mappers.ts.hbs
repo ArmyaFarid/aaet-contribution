@@ -1,0 +1,32 @@
+// api/services/{{kebabCase name}}/mappers.ts
+import type {
+{{pascalCase name}}PublicDTO,
+{{pascalCase name}}CreateDTO,
+{{pascalCase name}}UpdateDTO,
+} from './dto';
+import type { {{pascalCase name}}, {{pascalCase name}}FormValues } from './domain';
+
+export function map{{pascalCase name}}DTO(dto: {{pascalCase name}}PublicDTO): {{pascalCase name}} {
+return {
+id: dto.id,
+// TODO: map fields
+createdAt: dto.createdAt ? new Date(dto.createdAt) : null,
+updatedAt: dto.updatedAt ? new Date(dto.updatedAt) : null,
+};
+}
+
+export function map{{pascalCase name}}FormToCreateDTO(
+form: {{pascalCase name}}FormValues,
+): {{pascalCase name}}CreateDTO {
+return {
+// TODO: map form -> create dto
+};
+}
+
+export function map{{pascalCase name}}FormToUpdateDTO(
+form: Partial<{{pascalCase name}}FormValues>,
+    ): {{pascalCase name}}UpdateDTO {
+    const dto: {{pascalCase name}}UpdateDTO = {};
+    // TODO: if (form.x !== undefined) dto.x = form.x;
+    return dto;
+    }

@@ -1,0 +1,5 @@
+{
+    "welcome": "Bienvenue, {{firstName}} {{lastName}}",
+    "loading": "Chargement...",
+    "logout": "Se déconnecter"
+}

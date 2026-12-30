@@ -1,0 +1,21 @@
+// api/services/{{kebabCase name}}/dto.ts
+
+export interface {{pascalCase name}}CreateDTO {
+// TODO: add fields
+}
+
+export interface {{pascalCase name}}UpdateDTO {
+// TODO: add fields (all optional)
+}
+
+export interface {{pascalCase name}}PublicDTO {
+id: string;
+// TODO: add fields
+createdAt: string | null;
+updatedAt: string | null;
+}
+
+export interface {{pascalPlural name}}PublicDTO {
+data: {{pascalCase name}}PublicDTO[];
+count: number;
+}

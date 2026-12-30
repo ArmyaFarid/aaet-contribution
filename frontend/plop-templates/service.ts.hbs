@@ -1,0 +1,58 @@
+// api/services/{{kebabCase name}}/service.ts
+import { map{{pascalCase name}}DTO } from './mappers';
+import type {
+{{pascalCase name}}PublicDTO,
+{{pascalPlural name}}PublicDTO,
+{{pascalCase name}}CreateDTO,
+{{pascalCase name}}UpdateDTO,
+} from './dto';
+import type { {{pascalCase name}} } from './domain';
+import api from "@/lib/services/api/axios";
+
+const BASE = '/{{pluralize (kebabCase name)}}';
+
+export interface PaginationParams {
+skip?: number;
+limit?: number;
+}
+
+export interface {{pascalCase name}}ListParams extends PaginationParams {
+// TODO: add list filters (e.g. workSessionId?: string)
+}
+
+export const {{camelCase name}}Service = {
+list: async (params: {{pascalCase name}}ListParams = {}): Promise<{ data: {{pascalCase name}}[]; count: number }> => {
+const res = await api.get<{{pascalPlural name}}PublicDTO>(BASE, { params });
+    return { data: res.data.data.map(map{{pascalCase name}}DTO), count: res.data.count };
+    },
+
+    get: async (id: string): Promise<{{pascalCase name}}> => {
+    const res = await api.get<{{pascalCase name}}PublicDTO>(`${BASE}/${id}`);
+        return map{{pascalCase name}}DTO(res.data);
+        },
+
+        create: async (data: {{pascalCase name}}CreateDTO): Promise<{{pascalCase name}}> => {
+        const res = await api.post<{{pascalCase name}}PublicDTO>(BASE, data);
+            return map{{pascalCase name}}DTO(res.data);
+            },
+
+            update: async (id: string, data: {{pascalCase name}}UpdateDTO): Promise<{{pascalCase name}}> => {
+            const res = await api.patch<{{pascalCase name}}PublicDTO>(`${BASE}/${id}`, data);
+                return map{{pascalCase name}}DTO(res.data);
+                },
+
+                remove: (id: string): Promise<void> =>
+                    api.delete(`${BASE}/${id}`).then(res => res.data),
+                    {{#if lifecycle}}
+
+                        start: async (id: string): Promise<{{pascalCase name}}> => {
+                        const res = await api.post<{{pascalCase name}}PublicDTO>(`${BASE}/${id}/start`);
+                        return map{{pascalCase name}}DTO(res.data);
+                        },
+
+                        end: async (id: string): Promise<{{pascalCase name}}> => {
+                        const res = await api.post<{{pascalCase name}}PublicDTO>(`${BASE}/${id}/end`);
+                        return map{{pascalCase name}}DTO(res.data);
+                        },
+                    {{/if}}
+                    };

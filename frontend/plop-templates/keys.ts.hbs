@@ -1,0 +1,8 @@
+// api/services/{{kebabCase name}}/keys.ts
+import type { {{pascalCase name}}ListParams } from './service';
+
+export const {{camelCase name}}Keys = {
+all: ['{{camelPlural name}}'] as const,
+list: (params: {{pascalCase name}}ListParams) => [...{{camelCase name}}Keys.all, 'list', params] as const,
+detail: (id: string) => [...{{camelCase name}}Keys.all, 'detail', id] as const,
+};
