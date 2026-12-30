@@ -1,0 +1,82 @@
+// api/{{kebabCase name}}/hooks.ts
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
+import { {{camelCase name}}Service, type {{pascalCase name}}ListParams } from './service';
+import { {{camelCase name}}Keys } from './keys';
+import {
+map{{pascalCase name}}FormToCreateDTO,
+map{{pascalCase name}}FormToUpdateDTO,
+} from './mappers';
+import type { {{pascalCase name}}FormValues } from './domain';
+
+export function use{{pascalPlural name}}(params: {{pascalCase name}}ListParams = {}) {
+return useQuery({
+queryKey: {{camelCase name}}Keys.list(params),
+queryFn: () => {{camelCase name}}Service.list(params),
+placeholderData: keepPreviousData,
+});
+}
+
+export function use{{pascalCase name}}(id: string) {
+return useQuery({
+queryKey: {{camelCase name}}Keys.detail(id),
+queryFn: () => {{camelCase name}}Service.get(id),
+enabled: !!id,
+});
+}
+
+export function useCreate{{pascalCase name}}() {
+const queryClient = useQueryClient();
+return useMutation({
+mutationFn: (form: {{pascalCase name}}FormValues) =>
+{{camelCase name}}Service.create(map{{pascalCase name}}FormToCreateDTO(form)),
+onSuccess: () => {
+queryClient.invalidateQueries({ queryKey: {{camelCase name}}Keys.all });
+},
+});
+}
+
+export function useUpdate{{pascalCase name}}() {
+const queryClient = useQueryClient();
+return useMutation({
+mutationFn: ({ id, form }: { id: string; form: Partial<{{pascalCase name}}FormValues> }) =>
+{{camelCase name}}Service.update(id, map{{pascalCase name}}FormToUpdateDTO(form)),
+    onSuccess: (_data, { id }) => {
+    queryClient.invalidateQueries({ queryKey: {{camelCase name}}Keys.all });
+    queryClient.invalidateQueries({ queryKey: {{camelCase name}}Keys.detail(id) });
+    },
+    });
+    }
+
+    export function useDelete{{pascalCase name}}() {
+    const queryClient = useQueryClient();
+    return useMutation({
+    mutationFn: (id: string) => {{camelCase name}}Service.remove(id),
+    onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: {{camelCase name}}Keys.all });
+    },
+    });
+    }
+{{#if lifecycle}}
+
+        export function useStart{{pascalCase name}}() {
+        const queryClient = useQueryClient();
+        return useMutation({
+        mutationFn: (id: string) => {{camelCase name}}Service.start(id),
+        onSuccess: (_data, id) => {
+        queryClient.invalidateQueries({ queryKey: {{camelCase name}}Keys.all });
+        queryClient.invalidateQueries({ queryKey: {{camelCase name}}Keys.detail(id) });
+        },
+        });
+        }
+
+        export function useEnd{{pascalCase name}}() {
+        const queryClient = useQueryClient();
+        return useMutation({
+        mutationFn: (id: string) => {{camelCase name}}Service.end(id),
+        onSuccess: (_data, id) => {
+        queryClient.invalidateQueries({ queryKey: {{camelCase name}}Keys.all });
+        queryClient.invalidateQueries({ queryKey: {{camelCase name}}Keys.detail(id) });
+        },
+        });
+        }
+{{/if}}
