@@ -47,7 +47,7 @@ def login_access_token(
     request: Request, session: SessionDep, body: LoginRequest
 ) -> Token:
     """Get an access token. Every refusal returns the same error."""
-    key = f"login-fail:{client_ip(request)}:{body.school_id}:{body.matricule}"
+    key = f"login-fail:{client_ip(request)}:{body.email}"
 
     if not _rate_limiter.test(_login_hourly, key):
         raise _too_many_attempts(3600)
@@ -56,17 +56,12 @@ def login_access_token(
         raise _too_many_attempts(60)
 
     account = cruds.authenticate(
-        session=session,
-        school_id=body.school_id,
-        matricule=body.matricule,
-        password=body.password,
+        session=session, email=body.email, password=body.password
     )
     if not account:
         _rate_limiter.hit(_login_burst, key)
         _rate_limiter.hit(_login_hourly, key)
-        raise HTTPException(
-            status_code=400, detail="Incorrect school, matricule or password"
-        )
+        raise HTTPException(status_code=400, detail="Incorrect email or password")
 
     return Token(
         access_token=security.create_access_token(

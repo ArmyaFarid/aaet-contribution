@@ -9,21 +9,20 @@ from app.core.config import settings
 from app.utils import generate_password_reset_token
 from tests.utils.account import (
     PASSWORD,
-    create_school,
     get_account,
     login,
     signup,
     signup_data,
 )
 
-LOGIN_ERROR = {"detail": "Incorrect school, matricule or password"}
+LOGIN_ERROR = {"detail": "Incorrect email or password"}
 
 
 def test_login_success(client: TestClient, db: Session) -> None:
     data = signup_data(db)
     signup(client, data)
 
-    r = login(client, data, matricule=f" {data['matricule'].lower()} ")
+    r = login(client, data, email=f" {data['email'].upper()} ")
 
     assert r.status_code == 200
     assert r.json()["access_token"]
@@ -34,8 +33,7 @@ def test_login_failures_are_indistinguishable(client: TestClient, db: Session) -
     signup(client, data)
 
     for overrides in (
-        {"schoolId": str(create_school(db).id)},
-        {"matricule": "UNKNOWN"},
+        {"email": "nobody@example.com"},
         {"password": "wrong-password"},
     ):
         r = login(client, data, **overrides)

@@ -38,7 +38,7 @@ def signup(client: TestClient, data: dict[str, Any]) -> Response:
 
 
 def login(client: TestClient, data: dict[str, Any], **overrides: Any) -> Response:
-    credentials = {k: data[k] for k in ("schoolId", "matricule", "password")}
+    credentials = {k: data[k] for k in ("email", "password")}
     return client.post(
         f"{settings.API_V1_STR}/login/access-token", json={**credentials, **overrides}
     )

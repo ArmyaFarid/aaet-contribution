@@ -71,8 +71,8 @@ export function RegisterPage() {
             form.setError(field, { message }, { shouldFocus: true }),
         );
         if (!registered) return;
-        const { schoolId, matricule, password } = values;
-        const loggedIn = await login({ schoolId, matricule, password });
+        const { email, password } = values;
+        const loggedIn = await login({ email, password });
         navigate(loggedIn ? "/" : "/login", { replace: true });
     }
 
@@ -128,7 +128,7 @@ export function RegisterPage() {
                         control={control}
                         name="matricule"
                         label={t("fields.matricule")}
-                        autoComplete="username"
+                        autoComplete="off"
                     />
                     <InputField
                         control={control}
