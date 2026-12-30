@@ -1,0 +1,15 @@
+.vscode/*
+!.vscode/extensions.json
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+db_data/
+data/
+.DS_Store
+*.local
+.idea
+**/*.env
+*.env
+certs/
