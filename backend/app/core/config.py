@@ -83,7 +83,7 @@ class Settings(BaseSettings):
             self.EMAILS_FROM_NAME = self.PROJECT_NAME
         return self
 
-    LOG_DIR: str = "/var/log/aaet"
+    LOG_DIR: str = "/var/log/aaet-contribution"
 
     EMAIL_RESET_TOKEN_EXPIRE_MINUTES: int = 15
 

@@ -59,7 +59,7 @@ if settings.all_cors_origins:
 
 
 app_info = Info("fastapi_app", "FastAPI application info")
-app_info.info({"app_name": "aaet-backend", "version": "1.0.0"})
+app_info.info({"app_name": "aaet-contribution-backend", "version": "1.0.0"})
 
 Instrumentator().instrument(app).expose(app)
 
