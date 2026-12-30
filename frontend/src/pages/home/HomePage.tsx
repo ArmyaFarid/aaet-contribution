@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
-import { useCurrentAccount } from "@/lib/services/api/services/account";
+import { useCurrentAccount } from "@/api/account";
 import { clearAuth } from "@/pages/auth/atoms";
 
 // Placeholder: replace with the first real page of the app

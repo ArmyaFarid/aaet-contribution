@@ -1,4 +1,4 @@
-import publicApi from "@/lib/services/api/publicApi";
+import publicApi from "@/api/public-client";
 import { mapPromotionDTO } from "./mappers";
 import type { PromotionsPublicDTO } from "./dto";
 import type { Promotion } from "./domain";

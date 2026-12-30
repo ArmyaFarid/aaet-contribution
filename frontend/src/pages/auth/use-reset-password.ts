@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "@/lib/hooks/use-toast";
-import { accountService } from "@/lib/services/api/services/account";
+import { toast } from "@/hooks/use-toast";
+import { accountService } from "@/api/account";
 import axios from "axios";
 
 export function useResetPassword() {

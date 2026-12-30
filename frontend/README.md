@@ -14,4 +14,4 @@ npm run build
 
 ## API service generation
 
-`npm run api:gen` creates `src/lib/services/api/services/<resource>/`. Fill in the `TODO` fields: the build fails until the mappers use them.
+`npm run api:gen` creates `src/api/<resource>/`. Fill in the `TODO` fields: the build fails until the mappers use them.

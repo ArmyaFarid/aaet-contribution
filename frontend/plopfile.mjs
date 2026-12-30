@@ -1,7 +1,7 @@
 // plopfile.mjs
 import { execSync } from "node:child_process";
 
-const SERVICES_ROOT = "src/lib/services/api/services";
+const API_ROOT = "src/api";
 
 function pluralize(word) {
     if (/[^aeiou]y$/i.test(word)) return word.replace(/y$/i, "ies");
@@ -32,7 +32,7 @@ export default function (plop) {
         ],
         actions: (data) => {
             const kebab = plop.getHelper("kebabCase")(data.name);
-            const dir = `${SERVICES_ROOT}/${kebab}`;
+            const dir = `${API_ROOT}/${kebab}`;
             const files = ["dto", "domain", "mappers", "service", "keys", "hooks", "index"];
 
             const addActions = files.map((file) => ({

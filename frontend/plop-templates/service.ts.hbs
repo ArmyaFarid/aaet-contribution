@@ -1,4 +1,4 @@
-// api/services/{{kebabCase name}}/service.ts
+// api/{{kebabCase name}}/service.ts
 import { map{{pascalCase name}}DTO } from './mappers';
 import type {
 {{pascalCase name}}PublicDTO,
@@ -7,7 +7,7 @@ import type {
 {{pascalCase name}}UpdateDTO,
 } from './dto';
 import type { {{pascalCase name}} } from './domain';
-import api from "@/lib/services/api/axios";
+import api from "@/api/client";
 
 const BASE = '/{{pluralize (kebabCase name)}}';
 

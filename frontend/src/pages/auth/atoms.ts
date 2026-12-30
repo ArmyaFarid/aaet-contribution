@@ -1,9 +1,9 @@
 import { atom, getDefaultStore } from "jotai";
-import type { Account } from "@/lib/services/api/services/account/domain";
+import type { Account } from "@/api/account/domain";
 import queryClient from "@/queryClient";
 
-const TOKEN_KEY = "aaet:token";
-const ACCOUNT_KEY = "aaet:account";
+const TOKEN_KEY = "aaet-contribution:token";
+const ACCOUNT_KEY = "aaet-contribution:account";
 
 export const accountAtom = atom<Account | null>(null);
 export const tokenAtom = atom<string | null>(null);

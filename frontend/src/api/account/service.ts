@@ -1,5 +1,5 @@
-import api from "@/lib/services/api/axios";
-import publicApi from "@/lib/services/api/publicApi";
+import api from "@/api/client";
+import publicApi from "@/api/public-client";
 import { mapAccountDTO } from "./mappers";
 import type {
     AccountPublicDTO,

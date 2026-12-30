@@ -1,4 +1,4 @@
-import publicApi from "@/lib/services/api/publicApi";
+import publicApi from "@/api/public-client";
 import { mapSchoolDTO } from "./mappers";
 import type { SchoolsPublicDTO } from "./dto";
 import type { School } from "./domain";

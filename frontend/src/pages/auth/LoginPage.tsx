@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate } from "react-router-dom";
 import { z } from "zod";
-import { useSchools } from "@/lib/services/api/services/school";
+import { useSchools } from "@/api/school";
 import { AuthLayout } from "./components/AuthLayout";
 import { InputField } from "./components/InputField";
 import { SelectField } from "./components/SelectField";

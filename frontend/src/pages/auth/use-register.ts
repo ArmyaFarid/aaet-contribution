@@ -1,12 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
-import { toast } from "@/lib/hooks/use-toast";
-import {
-    accountService,
-    type AccountSignupDTO,
-    type SignupConflictCode,
-} from "@/lib/services/api/services/account";
+import { toast } from "@/hooks/use-toast";
+import { accountService, type AccountSignupDTO, type SignupConflictCode } from "@/api/account";
 
 export interface FieldConflict {
     field: "matricule" | "phone" | "email";

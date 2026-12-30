@@ -2,8 +2,8 @@ import { useState } from "react";
 import axios from "axios";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { toast } from "@/lib/hooks/use-toast";
-import { accountKeys, accountService, type LoginDTO } from "@/lib/services/api/services/account";
+import { toast } from "@/hooks/use-toast";
+import { accountKeys, accountService, type LoginDTO } from "@/api/account";
 import { clearAuth, setAuthAccount, setAuthToken } from "./atoms";
 
 function getErrorKey(err: unknown) {
