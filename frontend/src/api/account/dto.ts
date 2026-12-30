@@ -32,8 +32,7 @@ export interface AccountSignupDTO {
 export type SignupConflictCode = "matricule_taken" | "phone_taken" | "email_taken";
 
 export interface LoginDTO {
-    schoolId: string;
-    matricule: string;
+    email: string;
     password: string;
 }
 

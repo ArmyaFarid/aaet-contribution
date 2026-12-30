@@ -1,5 +1,3 @@
-import uuid
-
 from sqlmodel import Session, select
 
 from app.core.security import get_password_hash, verify_password
@@ -33,15 +31,8 @@ def get_account_by_email(*, session: Session, email: str) -> Account | None:
     return session.exec(statement).first()
 
 
-def authenticate(
-    *, session: Session, school_id: uuid.UUID, matricule: str, password: str
-) -> Account | None:
-    statement = (
-        select(Account)
-        .join(Member)
-        .where(Member.school_id == school_id, Member.matricule == matricule)
-    )
-    account = session.exec(statement).first()
+def authenticate(*, session: Session, email: str, password: str) -> Account | None:
+    account = get_account_by_email(session=session, email=email)
     if not account:
         verify_password(password, DUMMY_HASH)
         return None

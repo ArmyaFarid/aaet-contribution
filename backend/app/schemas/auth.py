@@ -5,12 +5,11 @@ from pydantic import StringConstraints
 from sqlmodel import SQLModel
 
 from app.schemas.base import BaseSchema
-from app.schemas.fields import Email, Matricule, Password
+from app.schemas.fields import Email, Password
 
 
 class LoginRequest(BaseSchema):
-    school_id: uuid.UUID
-    matricule: Matricule
+    email: Email
     password: Annotated[str, StringConstraints(min_length=1, max_length=128)]
 
 
