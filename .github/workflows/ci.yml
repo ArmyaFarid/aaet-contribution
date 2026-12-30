@@ -1,0 +1,160 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, staging, main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    name: Branch policy
+    runs-on: ubuntu-latest
+    env:
+      BASE: ${{ github.base_ref }}
+      HEAD: ${{ github.head_ref }}
+      SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    steps:
+      - name: Check the source branch
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          case "$BASE" in
+            dev)
+              [[ "$HEAD" =~ ^(feat|fix|chore|docs|refactor|test)/[a-z0-9._-]+$ ]] \
+                || fail "Name the branch feat/, fix/, chore/, docs/, refactor/ or test/ followed by lowercase-words. See CONTRIBUTING.md."
+              ;;
+            staging)
+              [[ "$HEAD" == dev && "$SAME_REPO" == true ]] || fail "staging only receives dev. See CONTRIBUTING.md."
+              ;;
+            main)
+              [[ "$HEAD" == staging && "$SAME_REPO" == true ]] || fail "main only receives staging. See CONTRIBUTING.md."
+              ;;
+          esac
+
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      backend: ${{ steps.diff.outputs.backend }}
+      frontend: ${{ steps.diff.outputs.frontend }}
+      infra: ${{ steps.diff.outputs.infra }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: diff
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          # HEAD is the merge of the PR into its base, so HEAD^1 is the base.
+          files=$(git diff --name-only HEAD^1 HEAD)
+          changed() {
+            if [[ "$BASE" != dev ]] || grep -qE "^\.github/workflows/|$2" <<< "$files"; then
+              echo "$1=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "$1=false" >> "$GITHUB_OUTPUT"
+            fi
+          }
+          changed backend '^backend/'
+          changed frontend '^frontend/'
+          changed infra '^docker-compose|^\.env\.example$|^secrets/'
+
+  backend:
+    name: Backend
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      POSTGRES_SERVER: localhost
+      POSTGRES_USER: ci
+      POSTGRES_PASSWORD: ci
+      POSTGRES_DB: ci
+      REDIS_URL: memory://
+      LOG_DIR: /tmp/aaet-contribution
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run bash scripts/lint.sh
+      - run: uv run alembic upgrade head
+      - run: uv run alembic check
+      - run: uv run bash scripts/tests-start.sh
+
+  frontend:
+    name: Frontend
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  infra:
+    name: Infra
+    needs: changes
+    if: needs.changes.outputs.infra == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate the compose files
+        run: |
+          cp .env.example .env
+          cp secrets/.app.env.example secrets/.app.env
+          cp secrets/.db.env.example secrets/.db.env
+          for file in docker-compose*.yml; do
+            echo "$file"
+            docker compose -f "$file" config --quiet
+          done
+
+  # The only required check: skipped jobs are accepted, failed ones are not.
+  ci:
+    name: ci
+    needs: [policy, changes, backend, frontend, infra]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          [[ "$RESULTS" != *failure* && "$RESULTS" != *cancelled* ]]

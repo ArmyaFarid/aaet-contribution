@@ -1,10 +1,12 @@
 # AAET Contribution - Frontend
 
-React 18, Vite, TypeScript, Tailwind CSS and shadcn/ui. The stack runs from the infra repository: see its `Readme.md`.
+React 18, Vite, TypeScript, Tailwind CSS and shadcn/ui. The stack runs from the repository root: see the root [Readme.md](../Readme.md). Contribution rules are in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 The design is the neutral shadcn/ui default. Change the tokens in `src/index.css`.
 
 ## Commands
+
+Run these from `frontend/`:
 
 ```bash
 npm install

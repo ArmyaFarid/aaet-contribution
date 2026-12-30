@@ -8,14 +8,15 @@
 
 ### Clone the repo
 ```bash
-git clone --recurse-submodules <aaet-contribution-repo-url>
+git clone https://github.com/ArmyaFarid/aaet-contribution.git
 cd aaet-contribution
 ```
 
-If you already cloned without submodules:
-```bash
-git submodule update --init --recursive
-```
+| Folder | Content |
+|---|---|
+| `backend/` | FastAPI application. See `backend/README.md` |
+| `frontend/` | React application. See `frontend/README.md` |
+| Root | Docker Compose, Traefik, monitoring |
 
 ### Local hostnames
 
@@ -138,69 +139,10 @@ Migration files are code — always generate and commit them alongside model cha
 ```bash
 docker compose -f docker-compose.dev.yml exec backend alembic revision --autogenerate -m "describe the change"
 docker compose -f docker-compose.dev.yml exec backend alembic upgrade head
-cd aaet-contribution-backend
-git add app/alembic/versions/
+git add backend/app/alembic/versions/
 ```
 
 Before generating a migration, merge `dev` into your branch. Migrations created from a stale base produce duplicate heads and conflicting DDL that other developers then have to untangle.
-
----
-
-## Contributing
-
-### Working on frontend or backend
-
-Frontend and backend are separate git repositories embedded as submodules. **Never commit frontend or backend changes from the infra root.**
-
-**Always go into the submodule folder first:**
-
-```bash
-# frontend changes
-cd aaet-contribution-frontend
-git add .
-git commit -m "feat: your change"
-git push origin dev
-cd ..
-
-# backend changes
-cd aaet-contribution-backend
-git add .
-git commit -m "feat: your change"
-git push origin dev
-cd ..
-```
-
-### Update infra to point to latest submodule commits
-
-After pushing changes in a submodule, come back to infra and record the new pointer:
-
-```bash
-# from aaet-contribution root
-git add aaet-contribution-frontend   # or aaet-contribution-backend
-git commit -m "chore: update frontend submodule"
-git push
-```
-
-### Pull latest changes (including submodules)
-
-```bash
-git pull
-git submodule update --remote
-```
-
-### Attach GitHub remotes
-
-The repositories are local for now: `.gitmodules` uses relative paths. After you create the GitHub repositories:
-
-```bash
-git submodule set-url aaet-contribution-backend <backend-repo-url>
-git submodule set-url aaet-contribution-frontend <frontend-repo-url>
-git -C aaet-contribution-backend remote add origin <backend-repo-url>
-git -C aaet-contribution-frontend remote add origin <frontend-repo-url>
-git remote add origin <infra-repo-url>
-```
-
-Push the submodules before the infra repository. Until then, a local clone needs `git -c protocol.file.allow=always clone --recurse-submodules <path>`.
 
 ### API URL
 
@@ -209,3 +151,9 @@ Push the submodules before the infra repository. Until then, a local clone needs
 ```bash
 docker compose -f docker-compose.dev.yml up -d frontend
 ```
+
+---
+
+## Contributing
+
+Never push to `dev`, `staging` or `main`: every change goes through a pull request. Read [CONTRIBUTING.md](CONTRIBUTING.md) before your first change.

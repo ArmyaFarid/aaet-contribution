@@ -33,10 +33,10 @@ services:
 
   frontend:
     build:
-      context: ./aaet-contribution-frontend
+      context: ./frontend
       dockerfile: Dockerfile.dev
     volumes:
-      - ./aaet-contribution-frontend:/app
+      - ./frontend:/app
       - /app/node_modules
     expose:
       - "5173"
@@ -53,20 +53,20 @@ services:
     develop:
       watch:
         - action: sync
-          path: ./aaet-contribution-frontend/src
+          path: ./frontend/src
           target: /app/src
         - action: rebuild
-          path: ./aaet-contribution-frontend/package.json
+          path: ./frontend/package.json
 
   backend:
     build:
-      context: ./aaet-contribution-backend
+      context: ./backend
       dockerfile: Dockerfile.dev
       args:
         - LOG_DIR=${LOG_DIR}
     volumes:
-      - ./aaet-contribution-backend/app/alembic/versions:/app/backend/app/alembic/versions
-      - ./aaet-contribution-backend/htmlcov:/app/backend/htmlcov
+      - ./backend/app/alembic/versions:/app/backend/app/alembic/versions
+      - ./backend/htmlcov:/app/backend/htmlcov
       - logs_data:${LOG_DIR}
     expose:
       - "8000"
@@ -89,10 +89,10 @@ services:
     develop:
       watch:
         - action: sync
-          path: ./aaet-contribution-backend/app
+          path: ./backend/app
           target: /app/backend/app
         - action: rebuild
-          path: ./aaet-contribution-backend/pyproject.toml
+          path: ./backend/pyproject.toml
 
   mailpit:
     image: axllent/mailpit

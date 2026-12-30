@@ -24,7 +24,7 @@ def parse_cors(v: Any) -> list[str] | str:
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        # Files of the infra repo, one level above this one
+        # Files at the repository root, one level above backend/
         env_file=("../.env", "../secrets/.app.env"),
         env_ignore_empty=True,
         extra="ignore",

@@ -25,7 +25,7 @@ services:
       - proxy
   frontend:
     build:
-      context: ./aaet-contribution-frontend
+      context: ./frontend
       dockerfile: ../Dockerfile.frontend.prod
     volumes:
       - /app/node_modules
@@ -43,12 +43,12 @@ services:
 
   backend:
     build:
-      context: ./aaet-contribution-backend
+      context: ./backend
       dockerfile: ../Dockerfile.backend.prod
       args:
         - LOG_DIR=${LOG_DIR}
     volumes:
-      - ./aaet-contribution-backend/htmlcov:/app/backend/htmlcov
+      - ./backend/htmlcov:/app/backend/htmlcov
       - logs_data:${LOG_DIR}
     expose:
       - "8000"

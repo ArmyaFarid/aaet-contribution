@@ -1,6 +1,6 @@
 # AAET Contribution - Backend
 
-FastAPI, SQLModel, Alembic and PostgreSQL. Dependencies are managed with [uv](https://docs.astral.sh/uv/). The stack runs from the infra repository: see its `Readme.md`.
+FastAPI, SQLModel, Alembic and PostgreSQL. Dependencies are managed with [uv](https://docs.astral.sh/uv/). The stack runs from the repository root: see the root [Readme.md](../Readme.md). Contribution rules are in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Structure
 
@@ -15,7 +15,7 @@ FastAPI, SQLModel, Alembic and PostgreSQL. Dependencies are managed with [uv](ht
 
 ## Commands
 
-Run these from the infra repository:
+Run these from the repository root:
 
 ```bash
 docker compose -f docker-compose.dev.yml exec backend bash scripts/prestart.sh     # migrate and seed
@@ -24,7 +24,7 @@ docker compose -f docker-compose.dev.yml exec backend bash scripts/tests-start.s
 
 Tests need a migrated database. Each test runs in a transaction that is rolled back.
 
-Run these from this repository:
+Run these from `backend/`:
 
 ```bash
 uv sync
