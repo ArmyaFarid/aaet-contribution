@@ -5,11 +5,11 @@
 - Never push to `dev`, `staging` or `main`. Every change goes through a pull request (PR).
 - Always start a branch from an up-to-date `dev`.
 - A PR needs a green `ci` check and the approval of 1 approver. The approvers are listed in [.github/CODEOWNERS](.github/CODEOWNERS).
-- You cannot approve your own PR, even if you are an approver: another approver must do it.
+- You cannot approve your own PR.
 - A new commit cancels the previous approval.
 - Never commit a password, a key or an `.env` file. This repository is public.
 
-GitHub enforces these rules for everyone, administrators included.
+GitHub enforces these rules. One exception: the repository admin can merge a PR without an approval. The `ci` check stays mandatory, and direct pushes stay blocked for everyone.
 
 ## Branches
 
