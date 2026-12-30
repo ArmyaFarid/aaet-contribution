@@ -93,7 +93,7 @@ jobs:
       POSTGRES_PASSWORD: ci
       POSTGRES_DB: ci
       REDIS_URL: memory://
-      LOG_DIR: /tmp/aaet-contribution
+      LOG_DIR: /tmp
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
