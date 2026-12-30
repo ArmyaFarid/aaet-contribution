@@ -4,7 +4,8 @@
 
 - Never push to `dev`, `staging` or `main`. Every change goes through a pull request (PR).
 - Always start a branch from an up-to-date `dev`.
-- A PR needs 1 approval from a teammate and a green `ci` check. You cannot approve your own PR.
+- A PR needs a green `ci` check and the approval of 1 approver. The approvers are listed in [.github/CODEOWNERS](.github/CODEOWNERS).
+- You cannot approve your own PR, even if you are an approver: another approver must do it.
 - A new commit cancels the previous approval.
 - Never commit a password, a key or an `.env` file. This repository is public.
 
@@ -64,7 +65,7 @@ Name work branches `<type>/<short-description>`, in lowercase with hyphens:
    gh pr create --base dev
    ```
 
-5. Ask a teammate for a review. Answer every comment and resolve the conversations.
+5. GitHub asks the approvers for a review. Answer every comment and resolve the conversations.
 6. When the PR is approved and `ci` is green, select **Squash and merge**. GitHub deletes the remote branch.
 7. Clean up your copy:
 
