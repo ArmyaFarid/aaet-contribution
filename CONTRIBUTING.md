@@ -55,7 +55,7 @@ Name work branches `<type>/<short-description>`, in lowercase with hyphens:
    docker compose -f docker-compose.local.yml exec backend bash scripts/tests-start.sh
 
    # frontend
-   (cd frontend && npm run build)
+   (cd frontend && npx prettier --check . && npm run build)
    ```
 
 4. Push the branch and open the PR to `dev`:
@@ -87,6 +87,12 @@ fix: show the login error message
 ```
 
 The PR title becomes the commit message on `dev`.
+
+Do not add `Co-authored-by` or "Generated with" lines to commits, PR titles or PR descriptions: CI rejects them. If a PR holds commits from several people, GitHub can add `Co-authored-by` lines when you squash. Delete them in the merge box.
+
+## Coding agents
+
+The rules for coding agents are in [AGENTS.md](AGENTS.md), [backend/AGENTS.md](backend/AGENTS.md) and [frontend/AGENTS.md](frontend/AGENTS.md). Change the rules there: the `CLAUDE.md` files only import them. You are responsible for the code that an agent writes for you: read it before you open the PR.
 
 ## Update your branch from `dev`
 

@@ -36,6 +36,23 @@ jobs:
               [[ "$HEAD" == staging && "$SAME_REPO" == true ]] || fail "main only receives staging. See CONTRIBUTING.md."
               ;;
           esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.base_ref == 'dev'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reject co-author and tool signatures
+        if: github.base_ref == 'dev'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          # HEAD is the merge of the PR into its base: HEAD^1 is the base, HEAD^2 the branch.
+          commits=$(git log --format=%B HEAD^1..HEAD^2)
+          if grep -iE '^[^[:alnum:]]*(co-authored-by:|generated (with|by) )' <<< "$commits"$'\n'"$TITLE"$'\n'"$BODY"; then
+            echo "::error::Remove the lines above from the commit messages, the PR title or the PR description. See CONTRIBUTING.md."
+            exit 1
+          fi
 
   changes:
     name: Detect changes
@@ -125,6 +142,7 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - run: npx prettier --check .
       - run: npm run build
 
   infra:
