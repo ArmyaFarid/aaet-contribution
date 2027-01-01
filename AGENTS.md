@@ -51,4 +51,5 @@ These rules apply to every coding agent and to the whole repository.
 
 1. Run the checks listed in the `AGENTS.md` of each side you changed.
 2. If you changed a compose file, run `docker compose -f <file> config --quiet`.
-3. Report which checks you ran, their result, and what you did not check.
+3. Update [PROJECT_STATUS.md](PROJECT_STATUS.md) in the same change, including for documentation and infrastructure work. Refresh affected sections and add one dated progress entry per task with the outcome, checks and remaining gaps. Fold edits to the report itself into that entry.
+4. Report which checks you ran, their result, and what you did not check.
