@@ -1,5 +1,7 @@
 # AAET Contribution
 
+See [Project status and progress](PROJECT_STATUS.md) for implemented features, architecture, open decisions and recent changes.
+
 ## Getting Started
 
 ### Prerequisites
